@@ -12,6 +12,7 @@ import ChatListScreen from './main/chat/List';
 import FeedScreen from './main/post/Feed';
 import ProfileScreen from './main/profile/Profile';
 import SearchScreen from './main/profile/Search';
+import { TEAL, TEAL_LIGHT } from './styles';
 
 
 const Tab = createMaterialBottomTabNavigator();
@@ -78,47 +79,46 @@ function Main(props) {
     return (
         <View style={{ flex: 1, backgroundColor: 'white' }}>
             <Tab.Navigator initialRouteName="Feed"
-
                 labeled={false}
                 tabBarOptions={{
-                    showIcon: true, showLabel: false, indicatorStyle: {
-                        opacity: 0
-                    }
+                    showIcon: true,
+                    showLabel: false,
+                    activeTintColor: TEAL_LIGHT,
+                    inactiveTintColor: '#B2DFDF',
+                    indicatorStyle: { opacity: 0 },
                 }}
-                barStyle={{ backgroundColor: '#ffffff' }}>
+                activeColor={TEAL_LIGHT}
+                inactiveColor="#B2DFDF"
+                barStyle={{ backgroundColor: TEAL }}>
                 <Tab.Screen key={Date.now()} name="Feed" component={FeedScreen}
                     options={{
-                        tabBarIcon: ({ color, size }) => (
+                        tabBarIcon: ({ color }) => (
                             <MaterialCommunityIcons name="home" color={color} size={26} />
                         ),
                     }} />
                 <Tab.Screen key={Date.now()} name="Search" component={SearchScreen} navigation={props.navigation}
                     options={{
-                        tabBarLabel: 'Seach',
-                        tabBarIcon: ({ color, size }) => (
+                        tabBarLabel: 'Search',
+                        tabBarIcon: ({ color }) => (
                             <MaterialCommunityIcons name="magnify" color={color} size={26} />
                         ),
                     }} />
                 <Tab.Screen key={Date.now()} name="Camera" component={CameraScreen} navigation={props.navigation}
                     options={{
-                        tabBarIcon: ({ color, size }) => (
+                        tabBarIcon: ({ color }) => (
                             <MaterialCommunityIcons name="camera" color={color} size={26} />
                         ),
                     }} />
                 <Tab.Screen key={Date.now()} name="chat" component={ChatListScreen} navigation={props.navigation} share={false}
                     options={{
-                        tabBarIcon: ({ color, size }) => (
-
+                        tabBarIcon: ({ color }) => (
                             <View>
-
                                 {unreadChats ?
-                                    <View style={{ backgroundColor: 'red', width: 10, height: 10, position: 'absolute', right: 0, borderRadius: 100 }}></View>
-
+                                    <View style={{ backgroundColor: '#FF5252', width: 10, height: 10, position: 'absolute', right: 0, borderRadius: 100 }}></View>
                                     :
                                     null
                                 }
                                 <View />
-
                                 <MaterialCommunityIcons name="chat" color={color} size={26} />
                             </View>
                         ),
@@ -131,7 +131,7 @@ function Main(props) {
                         }
                     })}
                     options={{
-                        tabBarIcon: ({ color, size }) => (
+                        tabBarIcon: ({ color }) => (
                             <MaterialCommunityIcons name="account-circle" color={color} size={26} />
                         ),
                     }} />

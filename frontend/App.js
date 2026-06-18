@@ -19,7 +19,7 @@ import PostScreen from './components/main/post/Post';
 import EditScreen from './components/main/profile/Edit';
 import ProfileScreen from './components/main/profile/Profile';
 import BlockedScreen from './components/main/random/Blocked';
-import { container } from './components/styles';
+import { container, TEAL, TEAL_DARK } from './components/styles';
 import rootReducer from './redux/reducers';
 
 const store = createStore(rootReducer, applyMiddleware(thunk))
@@ -51,6 +51,18 @@ if (firebase.apps.length === 0) {
 
 const Stack = createStackNavigator();
 
+// Shared teal header style applied to all stack screens
+const tealHeaderOptions = {
+  headerStyle: {
+    backgroundColor: TEAL,
+  },
+  headerTintColor: '#ffffff',
+  headerTitleStyle: {
+    fontWeight: '700',
+    color: '#ffffff',
+  },
+};
+
 export class App extends Component {
   constructor(props) {
     super()
@@ -74,6 +86,7 @@ export class App extends Component {
       }
     })
   }
+
   render() {
     const { loggedIn, loaded } = this.state;
     if (!loaded) {
@@ -85,7 +98,7 @@ export class App extends Component {
     if (!loggedIn) {
       return (
         <NavigationContainer>
-          <Stack.Navigator initialRouteName="Login">
+          <Stack.Navigator initialRouteName="Login" screenOptions={tealHeaderOptions}>
             <Stack.Screen name="Register" component={RegisterScreen} navigation={this.props.navigation} options={{ headerShown: false }} />
             <Stack.Screen name="Login" navigation={this.props.navigation} component={LoginScreen} options={{ headerShown: false }} />
           </Stack.Navigator>
@@ -95,35 +108,40 @@ export class App extends Component {
 
     return (
       <Provider store={store}>
-        <NavigationContainer >
-          <Stack.Navigator initialRouteName="Main">
+        <NavigationContainer>
+          <Stack.Navigator initialRouteName="Main" screenOptions={tealHeaderOptions}>
             <Stack.Screen key={Date.now()} name="Main" component={MainScreen} navigation={this.props.navigation} options={({ route }) => {
               const routeName = getFocusedRouteNameFromRoute(route) ?? 'Feed';
 
               switch (routeName) {
                 case 'Camera': {
                   return {
+                    ...tealHeaderOptions,
                     headerTitle: 'Camera',
                   };
                 }
                 case 'chat': {
                   return {
+                    ...tealHeaderOptions,
                     headerTitle: 'Chat',
                   };
                 }
                 case 'Profile': {
                   return {
+                    ...tealHeaderOptions,
                     headerTitle: 'Profile',
                   };
                 }
                 case 'Search': {
                   return {
+                    ...tealHeaderOptions,
                     headerTitle: 'Search',
                   };
                 }
                 case 'Feed':
                 default: {
                   return {
+                    ...tealHeaderOptions,
                     headerTitle: 'Instagram',
                   };
                 }

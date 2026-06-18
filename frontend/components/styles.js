@@ -1,5 +1,19 @@
 
 import { StyleSheet } from 'react-native'
+
+// Teal color palette
+// Primary:   #008080 (teal)
+// Light:     #00B2B2 (light teal)
+// Dark:      #005F5F (dark teal)
+// Accent:    #00CED1 (dark turquoise)
+// BG tint:   #E0F7F7 (very light teal)
+
+const TEAL        = '#008080';
+const TEAL_LIGHT  = '#00B2B2';
+const TEAL_DARK   = '#005F5F';
+const TEAL_ACCENT = '#00CED1';
+const TEAL_BG     = '#E0F7F7';
+
 const utils = StyleSheet.create({
     centerHorizontal: {
         alignItems: 'center',
@@ -31,8 +45,8 @@ const utils = StyleSheet.create({
         borderRadius: 35 / 2,
     },
     searchBar: {
-        backgroundColor: 'whitesmoke',
-        color: 'grey',
+        backgroundColor: TEAL_BG,
+        color: TEAL_DARK,
         paddingLeft: 10,
         borderRadius: 8,
         height: 40,
@@ -51,7 +65,6 @@ const utils = StyleSheet.create({
     },
     padding10Top: {
         paddingTop: 10
-
     },
     padding10: {
         padding: 10
@@ -89,35 +102,35 @@ const utils = StyleSheet.create({
         padding: 8,
         color: 'white',
         borderWidth: 1,
-        borderColor: 'lightgrey',
+        borderColor: TEAL,
         borderRadius: 8,
         textAlign: 'center',
     },
-
     fixedRatio: {
         flex: 1,
         aspectRatio: 1
     }
 })
-const navbar = StyleSheet.create({
 
+const navbar = StyleSheet.create({
     image: {
         padding: 20
     },
     custom: {
         marginTop: 30,
         height: 60,
-        backgroundColor: 'white',
+        backgroundColor: TEAL,
         padding: 15,
         borderBottomWidth: 1,
-        borderColor: 'lightgrey'
+        borderColor: TEAL_DARK
     },
-
     title: {
         fontWeight: '700',
-        fontSize: 20//'larger',
+        fontSize: 20,
+        color: 'white',
     }
 })
+
 const container = StyleSheet.create({
     container: {
         flex: 1,
@@ -152,7 +165,6 @@ const container = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         height: 'auto',
-
     },
     formCenter: {
         justifyContent: 'center',
@@ -161,7 +173,6 @@ const container = StyleSheet.create({
     },
     containerImage: {
         flex: 1 / 3
-
     },
     image: {
         aspectRatio: 1 / 1,
@@ -175,7 +186,6 @@ const container = StyleSheet.create({
         height: 70
     },
     gallery: {
-
         borderWidth: 1,
         borderColor: 'gray',
     },
@@ -187,16 +197,15 @@ const container = StyleSheet.create({
     chatRight: {
         margin: 10,
         marginBottom: 10,
-        backgroundColor: 'dodgerblue',
+        backgroundColor: TEAL,
         padding: 10,
         borderRadius: 8,
         alignSelf: 'flex-end'
-
     },
     chatLeft: {
         margin: 10,
         marginBottom: 10,
-        backgroundColor: 'grey',
+        backgroundColor: '#607D7D',
         padding: 10,
         borderRadius: 8,
         alignItems: 'flex-end',
@@ -208,15 +217,15 @@ const container = StyleSheet.create({
 const form = StyleSheet.create({
     textInput: {
         marginBottom: 10,
-        borderColor: 'gray',
-        backgroundColor: 'whitesmoke',
+        borderColor: TEAL,
+        backgroundColor: TEAL_BG,
         padding: 10,
         borderWidth: 1,
         borderRadius: 8
     },
     bottomButton: {
         alignContent: 'center',
-        borderTopColor: 'gray',
+        borderTopColor: TEAL,
         borderTopWidth: 1,
         padding: 10,
         textAlign: 'center',
@@ -226,7 +235,6 @@ const form = StyleSheet.create({
         height: 100,
         borderRadius: 100 / 2
     }
-
 })
 
 const text = StyleSheet.create({
@@ -235,18 +243,18 @@ const text = StyleSheet.create({
     },
     notAvailable: {
         textAlign: 'center',
-        fontWeight: '700',//'bolder',
-        fontSize: 20//'large',
+        fontWeight: '700',
+        fontSize: 20,
     },
     profileDescription: {
         fontWeight: '300'
     },
     changePhoto: {
         marginTop: 5,
-        color: 'deepskyblue',
+        color: TEAL_LIGHT,
     },
     deepskyblue: {
-        color: 'deepskyblue',
+        color: TEAL_LIGHT,
     },
     username: {
         fontWeight: '600',
@@ -259,20 +267,20 @@ const text = StyleSheet.create({
         fontWeight: '700',
     },
     large: {
-        fontSize: 20//'large'
+        fontSize: 20
     },
     small: {
-        fontSize: 10//'large'
+        fontSize: 10
     },
     medium: {
-        fontSize: 15, //'large'
+        fontSize: 15,
         marginBottom: 10
     },
     grey: {
         color: 'grey'
     },
     green: {
-        color: 'lightgreen'
+        color: TEAL_LIGHT
     },
     white: {
         color: 'white'
@@ -280,9 +288,6 @@ const text = StyleSheet.create({
     whitesmoke: {
         color: 'whitesmoke'
     }
-
-
-
 })
 
-export { container, form, text, utils, navbar }    
+export { container, form, text, utils, navbar, TEAL, TEAL_LIGHT, TEAL_DARK, TEAL_ACCENT, TEAL_BG }
